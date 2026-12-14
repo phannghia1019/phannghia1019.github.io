@@ -77,15 +77,6 @@ h2 { margin-bottom: 0; font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 1.04;
 .line-icon { margin-bottom: 2.4rem; color: var(--accent); font-size: 1.35rem; }
 .expertise-card h3 { margin-bottom: .6rem; font-size: 1rem; }
 .expertise-card p { margin: 0; color: var(--muted); font-size: .8rem; }
-.work-heading { grid-template-columns: 1fr auto; }
-.work-heading .eyebrow { grid-column: 1 / -1; }
-.work-heading > .text-link { margin-bottom: .4rem; }
-.work-empty { display: flex; align-items: center; gap: 1.5rem; padding: 1.7rem; border: 1px solid var(--line); background: var(--surface); }
-.empty-mark { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border: 1px solid #414a37; border-radius: 50%; color: var(--accent); font-size: 1.4rem; }
-.work-empty h3 { margin-bottom: .35rem; font-size: .95rem; }
-.work-empty p { max-width: 540px; margin: 0; color: var(--muted); font-size: .8rem; }
-.round-link { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; margin-left: auto; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); transition: background .2s ease; }
-.round-link:hover { background: var(--surface-raised); }
 .contact { padding-block: 8rem; text-align: center; }
 .contact .eyebrow { margin-bottom: 1.5rem; }
 .contact h2 { font-size: clamp(3.2rem, 7vw, 6rem); }
@@ -93,6 +84,38 @@ h2 { margin-bottom: 0; font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 1.04;
 .site-footer { min-height: 94px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .site-footer p { margin: 0; color: var(--muted); font-size: .7rem; }
 .footer-link { font-size: .58rem; }
+
+.activity { padding-top: 7rem; }
+.activity-heading { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: end; margin-bottom: 2.5rem; }
+.activity-heading h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+.activity-intro { max-width: 390px; margin: 0 0 .35rem; color: var(--muted); font-size: .9rem; }
+.stats-strip { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: 1rem; margin-bottom: 3.6rem; padding: 1.2rem 1.5rem; border: 1px solid var(--line); background: linear-gradient(110deg, var(--surface), transparent); }
+.stat { display: flex; flex-direction: column; }
+.stat-value { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.stat-label { color: var(--muted); font: 400 .55rem var(--mono); letter-spacing: .08em; }
+.stat-link { color: var(--accent); font: 400 .58rem var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.stat-link span { font-size: .8rem; }
+.project-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+.project-heading .eyebrow { margin: 0; }
+.live-note { margin-left: .5rem; color: var(--muted); font-size: .55rem; }
+.repo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+.repo-card { min-width: 0; min-height: 194px; display: flex; flex-direction: column; padding: 1.35rem; border: 1px solid var(--line); background: var(--surface); transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: #586448; background: var(--surface-raised); }
+.repo-card-top, .repo-card-meta { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.repo-card-top { margin-bottom: 1.1rem; }
+.repo-language { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font: 400 .59rem var(--mono); }
+.language-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.repo-stars { color: var(--muted); font: 400 .59rem var(--mono); }
+.repo-name { overflow: hidden; margin-bottom: .5rem; color: var(--text); font-size: 1rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.repo-description { display: -webkit-box; overflow: hidden; margin: 0 0 1.2rem; color: var(--muted); font-size: .72rem; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.repo-card-meta { margin-top: auto; color: var(--muted); font: 400 .55rem var(--mono); }
+.repo-arrow { color: var(--accent); font-size: .9rem; }
+.repo-status { min-height: 1.4rem; margin: 1rem 0 0; color: var(--muted); font: 400 .61rem var(--mono); }
+.repo-status a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.repo-skeleton { justify-content: center; gap: .8rem; }
+.skeleton-line { width: 70%; height: 12px; border-radius: 2px; background: var(--surface-raised); animation: pulse 1.4s ease-in-out infinite alternate; }
+.skeleton-line.short { width: 42%; }
+@keyframes pulse { to { opacity: .45; } }
 body.light-theme { color-scheme: light; --bg: #f4f4ef; --surface: #fff; --surface-raised: #e8ebdf; --text: #22251f; --muted: #6f756a; --line: #dfe2d9; --accent: #668b25; --accent-ink: #fff; }
 body.light-theme .button-primary:hover { background: #56781c; }
 
@@ -114,8 +137,8 @@ body.light-theme .button-primary:hover { background: #56781c; }
   .expertise-grid { grid-template-columns: 1fr; }
   .expertise-card { min-height: 190px; }
   .line-icon { margin-bottom: 1.3rem; }
-  .work-heading { grid-template-columns: 1fr; gap: 1.2rem; }
-  .work-heading > .text-link { justify-self: start; }
+  .activity-heading { grid-template-columns: 1fr; gap: 1rem; }
+  .repo-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 460px) {
   .section-wrap, .site-header { width: calc(100% - 32px); }
@@ -129,9 +152,13 @@ body.light-theme .button-primary:hover { background: #56781c; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .section-heading { display: block; }
   .section-heading .eyebrow { margin-bottom: 1.2rem; }
-  .work-empty { align-items: flex-start; gap: 1rem; padding: 1.2rem; }
-  .empty-mark { width: 38px; height: 38px; flex-basis: 38px; }
-  .round-link { align-self: center; }
+  .stats-strip { grid-template-columns: 1fr 1fr; row-gap: 1.2rem; margin-bottom: 2.6rem; padding: 1rem; }
+  .stat-link { justify-self: start; }
+  .project-heading { align-items: flex-start; gap: .8rem; }
+  .project-heading .text-link { font-size: .66rem; white-space: nowrap; }
+  .live-note { display: block; margin: .35rem 0 0 1.2rem; }
+  .repo-grid { grid-template-columns: 1fr; }
+  .repo-card { min-height: 172px; }
   .site-footer { min-height: 86px; }
   .site-footer p { max-width: 150px; text-align: center; font-size: .62rem; }
   .footer-link { font-size: .5rem; }
