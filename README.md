@@ -1,6 +1,12 @@
 # Phan Khac Bao Nghia — Portfolio
 
-A responsive, static portfolio site for **Phan Khac Bao Nghia**, built with plain HTML, CSS, and JavaScript and deployed to GitHub Pages.
+A responsive portfolio site for **Phan Khac Bao Nghia**, built with HTML, CSS, and JavaScript and deployed to GitHub Pages.
+
+## Live projects
+
+The **Workbench** section reads public repositories from the GitHub REST API each time a visitor opens the site. It shows the six most recently pushed, non-fork, non-archived repositories, along with language, stars, and latest push date. The profile stats are generated from the same response, so new public work appears without editing the page.
+
+The project list needs no token. If GitHub's public API is unavailable or rate-limited, the page displays a link to the profile's repository list instead.
 
 ## Local preview
 
@@ -15,9 +21,9 @@ Then visit `http://localhost:8000`.
 ## Personalize the site
 
 - Edit the introduction and contact links in `index.html`.
-- Add project cards in the **Selected Work** section when you have projects to feature.
 - Update the expertise cards with your preferred technologies in `index.html`.
 - Adjust colors, typography, and responsive styles in `styles.css`.
+- The account used for the live project list is configured in `script.js`.
 
 ## GitHub Pages deployment
 
